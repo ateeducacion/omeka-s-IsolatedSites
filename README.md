@@ -215,6 +215,26 @@ $api->update('users', 1, [
 
 **Note**: For PHP API calls, custom settings must be accessed via `getJsonLd()` or helper methods. See [API_INTEGRATION_README.md](API_INTEGRATION_README.md) for complete documentation.
 
+### omeka-s-cli commands
+
+With an [omeka-s-cli](https://github.com/GhentCDH/Omeka-S-Cli) release that supports extension commands,
+an active IsolatedSites module adds these commands. The module declares them under `omeka_s_cli` in
+`config/module.config.php`; only omeka-s-cli (PHP 8.1 or later) loads them.
+
+| Command | What it does |
+|---|---|
+| `isolated-sites:user-settings <user> [--limit-to-granted-sites <0\|1>] [--limit-to-own-assets <0\|1>]` | Show the user's isolation settings, or change the ones given, then show them (`--json`) |
+| `isolated-sites:granted <user>` | List the sites the user holds a permission for: id, slug, title and role (`--json`, `--csv`) |
+
+`<user>` is a numeric user ID or an email. Data goes to standard output and messages to standard error:
+
+```bash
+omeka-s-cli isolated-sites:user-settings siteeditor.a@example.com --limit-to-granted-sites 1 --limit-to-own-assets 1
+omeka-s-cli isolated-sites:granted 5 --json | jq -r '.[].slug'
+```
+
+`--skip-extensions` (or `OMEKA_S_CLI_SKIP_EXTENSIONS=1`) makes omeka-s-cli ignore these commands.
+
 ---
 
 ## 📄 License
