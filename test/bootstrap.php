@@ -12,6 +12,8 @@ spl_autoload_register(function ($class) {
     $prefixes = [
         'Omeka\\' => __DIR__ . '/stubs/',
         'IsolatedSites\\' => __DIR__ . '/../src/',
+        // omeka-s-contrib/omeka-s-cli-extension interfaces (see stubs/OSC/Extension/NOTICE.md).
+        'OSC\\Extension\\' => __DIR__ . '/stubs/OSC/Extension/',
     ];
 
     foreach ($prefixes as $prefix => $baseDir) {
