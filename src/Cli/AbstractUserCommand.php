@@ -7,6 +7,7 @@ namespace IsolatedSites\Cli;
 use OSC\Extension\Command;
 use OSC\Extension\Context;
 use OSC\Extension\Definition;
+use Omeka\Api\Exception\NotFoundException;
 use Omeka\Api\Representation\UserRepresentation;
 
 /**
@@ -26,11 +27,15 @@ abstract class AbstractUserCommand implements Command
     /**
      * The user given as a numeric ID or an email.
      *
-     * @throws \Omeka\Api\Exception\NotFoundException When there is no such user.
+     * @throws \RuntimeException When there is no such user.
      */
     protected function user(Context $context, string $user): UserRepresentation
     {
         $id = preg_match('/^[1-9]\d*$/', $user) ? (int) $user : ['email' => $user];
-        return $context->omeka()->getApi()->read('users', $id)->getContent();
+        try {
+            return $context->omeka()->getApi()->read('users', $id)->getContent();
+        } catch (NotFoundException $e) {
+            throw new \RuntimeException("User '{$user}' was not found.", 0, $e);
+        }
     }
 }

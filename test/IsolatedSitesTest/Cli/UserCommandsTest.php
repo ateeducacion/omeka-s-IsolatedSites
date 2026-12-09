@@ -147,7 +147,8 @@ class UserCommandsTest extends TestCase
 
     public function testUnknownUserThrows(): void
     {
-        $this->expectException(NotFoundException::class);
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage("User 'nobody@example.com' was not found.");
         $this->cli()->run(new UserSettingsCommand(), ['user' => 'nobody@example.com']);
     }
 
