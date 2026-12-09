@@ -177,7 +177,7 @@ class UserCommandsTest extends TestCase
     {
         $config = require dirname(__DIR__, 3) . '/config/module.config.php';
         $cli = $config['omeka_s_cli'];
-        $this->assertSame('^0.1', $cli['api']);
+        $this->assertSame('^0.2', $cli['api']);
 
         $names = [];
         foreach ($cli['commands'] as $class) {

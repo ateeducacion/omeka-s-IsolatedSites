@@ -25,7 +25,7 @@ class CliHarnessTest extends TestCase
             public function configure(Definition $definition): void
             {
                 $definition->name('demo:run')
-                    ->argument('[id]', 'Id', '7')
+                    ->argument('[id]', 'Id', 'intval', '7')
                     ->option('-f --force', 'Force')
                     ->option('-o --output <file>', 'File')
                     ->outputFormats(OutputFormat::Json);
@@ -43,6 +43,10 @@ class CliHarnessTest extends TestCase
         $this->assertSame(3, $harness->run($command, ['force' => true]));
         $this->assertSame(['id' => '7', 'force' => true, 'output' => null], json_decode($harness->stdout, true));
         $this->assertSame([['warning', 'w']], $harness->messages);
+
+        // The filter converts a given value; a left-out optional argument keeps its default.
+        $harness->run($command, ['id' => '9']);
+        $this->assertSame(9, json_decode($harness->stdout, true)['id']);
         $this->assertSame('demo:run', $harness->definition['name']);
         $this->assertSame(['force', 'output'], array_keys($harness->definition['options']));
     }

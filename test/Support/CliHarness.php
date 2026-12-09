@@ -13,6 +13,7 @@ use OSC\Extension\Omeka;
 use OSC\Extension\Output;
 use OSC\Extension\OutputFormat;
 use OSC\Extension\Reporter;
+use OSC\Extension\Verbosity;
 
 /**
  * Runs an omeka-s-cli extension command the way omeka-s-cli does, without omeka-s-cli:
@@ -60,7 +61,9 @@ class CliHarness implements Context, Definition, Input, Omeka, Output, Reporter
 
         $this->values = [];
         foreach ($this->definition['arguments'] + $this->definition['options'] as $name => $declared) {
-            $this->values[$name] = array_key_exists($name, $input) ? $input[$name] : $declared['default'];
+            $this->values[$name] = array_key_exists($name, $input)
+                ? self::filtered($declared, $input[$name])
+                : $declared['default'];
         }
         $undeclared = array_diff(array_keys($input), array_keys($this->values));
         if ($undeclared) {
@@ -72,6 +75,20 @@ class CliHarness implements Context, Definition, Input, Omeka, Output, Reporter
         $this->format = $format;
 
         return $command->execute($this, $this);
+    }
+
+    /**
+     * Like omeka-s-cli: the filter converts each given value; a left-out value keeps its default.
+     *
+     * @param array<string, mixed> $declared
+     */
+    private static function filtered(array $declared, mixed $value): mixed
+    {
+        $filter = $declared['filter'];
+        if ($filter === null || is_bool($value)) {
+            return $value;
+        }
+        return is_array($value) ? array_map($filter, $value) : $filter($value);
     }
 
     private static function camelCase(string $name): string
@@ -93,10 +110,14 @@ class CliHarness implements Context, Definition, Input, Omeka, Output, Reporter
         return $this;
     }
 
-    public function argument(string $spec, string $description = '', mixed $default = null): static
-    {
+    public function argument(
+        string $spec,
+        string $description = '',
+        ?callable $filter = null,
+        mixed $default = null
+    ): static {
         $name = self::camelCase(trim($spec, '<>[].'));
-        $this->definition['arguments'][$name] = ['spec' => $spec, 'description' => $description,
+        $this->definition['arguments'][$name] = ['spec' => $spec, 'filter' => $filter, 'description' => $description,
             'default' => $default];
         return $this;
     }
@@ -109,7 +130,7 @@ class CliHarness implements Context, Definition, Input, Omeka, Output, Reporter
     ): static {
         preg_match('/--([a-z0-9-]+)\s*(.*)$/', $spec, $match);
         $switch = $match[2] === '';
-        $this->definition['options'][self::camelCase($match[1])] = ['spec' => $spec,
+        $this->definition['options'][self::camelCase($match[1])] = ['spec' => $spec, 'filter' => $filter,
             'description' => $description, 'switch' => $switch, 'default' => $switch ? false : $default];
         return $this;
     }
@@ -156,6 +177,11 @@ class CliHarness implements Context, Definition, Input, Omeka, Output, Reporter
     public function omeka(): Omeka
     {
         return $this;
+    }
+
+    public function isOffline(): bool
+    {
+        return true;
     }
 
     // Omeka
@@ -229,5 +255,10 @@ class CliHarness implements Context, Definition, Input, Omeka, Output, Reporter
     public function section(string $title, ?string $detail = null, ?string $status = null): void
     {
         $this->messages[] = ['section', $title];
+    }
+
+    public function isVerbose(Verbosity $level): bool
+    {
+        return true;
     }
 }

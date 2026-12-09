@@ -2,7 +2,7 @@
 
 Verbatim copies of `src/` from
 [omeka-s-contrib/omeka-s-cli-extension](https://github.com/omeka-s-contrib/omeka-s-cli-extension)
-at tag `v0.1.0` (commit 301691b), used only by the unit tests. omeka-s-cli brings its own copy at
+at tag `v0.2.0` (commit 2c41ae5), used only by the unit tests. omeka-s-cli brings its own copy at
 runtime. The package is not a `require-dev` dependency because it requires PHP ^8.2 while this
 module pins `config.platform.php` to 7.4.
 

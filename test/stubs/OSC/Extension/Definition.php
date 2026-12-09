@@ -11,8 +11,10 @@ namespace OSC\Extension;
 interface Definition
 {
     /**
-     * The command name as typed, always 'prefix:name', e.g. 'code-snippet:list'. The prefix must not be
-     * one that omeka-s-cli's own commands use (module:, core:, item:, …).
+     * The command name as typed, always 'prefix:name', e.g. 'code-snippet:list': two words joined by one
+     * ':', each a lowercase letter followed by lowercase letters and digits, in parts joined by single
+     * hyphens (the form of omeka-s-cli's own commands). The prefix must not be one that omeka-s-cli's own
+     * commands use (module:, core:, item:, …).
      */
     public function name(string $name): static;
 
@@ -22,14 +24,18 @@ interface Definition
     /**
      * A positional argument, read in the order declared.
      *
-     * @param string $spec    '<file>' required, '[file]' optional; '<files...>' and '[files...]' repeat
-     *                        (the value is a list), and only the last argument may repeat. Declare the
-     *                        required arguments before the optional ones. The name must differ from
-     *                        omeka-s-cli's own option names: help, version, verbose, verbosity, basePath,
-     *                        quiet, offline, color, and json, table, csv when the command offers them.
-     * @param mixed  $default Value when an optional argument is left out.
+     * @param string        $spec    '<file>' required, '[file]' optional; '<files...>' and '[files...]'
+     *                               repeat (the value is a list), and only the last argument may repeat.
+     *                               Declare the required arguments before the optional ones. The name must
+     *                               differ from help and version, and from json, table and csv when the
+     *                               command offers them.
+     * @param callable|null $filter  Converts the given value, e.g. 'intval'; it may throw to refuse the value
+     *                               (the message is printed as an error). For a repeating argument it
+     *                               converts each value. Not used for the default of an optional argument
+     *                               left out.
+     * @param mixed         $default Value when an optional argument is left out.
      */
-    public function argument(string $spec, string $description = '', mixed $default = null): static;
+    public function argument(string $spec, string $description = '', ?callable $filter = null, mixed $default = null): static;
 
     /**
      * An option. Options are never required: one that is not given has its default.
@@ -41,9 +47,9 @@ interface Definition
      *                               An option takes one value ('<n...>' is refused). A flag is a plain
      *                               name: '--no-cache' is the switch noCache, true when given.
      *                               Must not reuse a flag omeka-s-cli already uses: the global options
-     *                               (-h --help, -V --version, -v --verbose, --verbosity, -b --base-path,
-     *                               -q --quiet, --offline, --color, --debug, --skip-extensions) and the
-     *                               format flags the command offers (-j, -t, -c). Later releases may add
+     *                               (-h --help, -V --version, -b --base-path, --color, --debug, --offline,
+     *                               --skip-extensions, --verbosity, -q --quiet, -v --verbose, --nested) and
+     *                               the format flags the command offers (-j, -t, -c). Later releases may add
      *                               global options; a command whose flag then clashes is left out with a
      *                               warning.
      * @param callable|null $filter  Converts a given value, e.g. 'intval'; it may throw to refuse the value
