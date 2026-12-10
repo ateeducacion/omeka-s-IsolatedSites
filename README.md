@@ -137,7 +137,7 @@ Depending on the settings enabled, the admin interface will be dynamically filte
 ## 📋 Requirements
 
 - Omeka S **4.x**
-- PHP **8.2** or newer
+- PHP **8.3** or newer
 - Composer (only for building or developing)
 
 > Omeka S checks `omeka_version_constraint` when it discovers a module, but it does

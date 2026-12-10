@@ -37,4 +37,4 @@ critical surface), `omeka-s-blueprints` (`blueprint.json`), `omeka-s-playground`
 Not installed: `omeka-s-theme-development`, `omeka-s-rest-api`, `omeka-s-linked-data`,
 `omeka-s-cli` and `omeka-s-cli-extension`.
 
-Project rules take precedence; the module now targets Omeka S `^4.0.0` and PHP `^8.2`.
+Project rules take precedence; the module now targets Omeka S `^4.0.0` and PHP `^8.3`.
