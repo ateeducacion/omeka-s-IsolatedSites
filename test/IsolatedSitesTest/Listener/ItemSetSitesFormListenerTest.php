@@ -36,8 +36,7 @@ class ItemSetSitesFormListenerTest extends TestCase
     /**
      * Builds a Site with an id. Core has no id setter, and $id is protected, so
      * a subclass reaches it without ReflectionProperty::setAccessible(), which
-     * is deprecated on PHP 8.5 but still required below 8.1 — this module
-     * supports both.
+     * is deprecated on PHP 8.5 (and has had no effect since PHP 8.1).
      */
     private function makeSite(int $id, string $title): Site
     {
