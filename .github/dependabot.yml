@@ -4,6 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # Omeka S 4 ships Doctrine ORM 2; the dev dependency only provides
+      # EntityManager/QueryBuilder for unit test mocks and must match the runtime.
+      - dependency-name: "doctrine/orm"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
