@@ -506,12 +506,12 @@ class HasAccessToItemSiteAssertionTest extends TestCase
                 $this->firstColumn = $firstColumn;
             }
 
-            public function fetchNumeric()
+            public function fetchNumeric(): array|false
             {
                 return false;
             }
 
-            public function fetchAssociative()
+            public function fetchAssociative(): array|false
             {
                 return false;
             }
