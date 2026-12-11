@@ -43,7 +43,7 @@
         "laminas/laminas-mvc": "*",
         "laminas/laminas-view": "*",
         "laminas/laminas-session": "*",
-        "doctrine/orm": "^2.10"
+        "doctrine/orm": "^3.8"
 
     },
     "autoload": {
