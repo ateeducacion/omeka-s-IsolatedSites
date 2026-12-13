@@ -3,17 +3,11 @@ services:
   omekas:
     image: erseco/alpine-omeka-s:4.2
     restart: unless-stopped
-    depends_on:
-      - mariadb
     ports:
       - "8080:8080"
     environment:
-      # Database
-      DB_HOST: mariadb
-      DB_NAME: omeka
-      DB_USER: omeka
-      DB_PASSWORD: omeka
-      DB_PORT: 3306
+      # Database: SQLite in the volume, no database service (development only)
+      DB_DRIVER: pdo_sqlite
 
       # The same blueprint.json as Omeka S Playground. On the first start it installs Omeka S
       # from its `install` block (title, locale, timezone, administrator); on every start it
@@ -26,12 +20,12 @@ services:
       APPLICATION_ENV: development
       SITE_URL: http://localhost:8080
 
-      # Dev tools only: IsolatedSites and Impersonate come from the blueprint
+      # Dev tools only: IsolatedSites and Impersonate come from the blueprint. No Adminer:
+      # it only supports MySQL (open the SQLite file in the volume with sqlite3 instead)
       OMEKA_THEMES: "default"
       OMEKA_MODULES: |
         Common
         EasyAdmin
-        Adminer
         Log
 
       POST_CONFIGURE_COMMANDS: |
@@ -47,22 +41,5 @@ services:
       - omekas_data:/var/www/html/volume:Z
       - ./:/var/www/html/volume/modules/IsolatedSites
 
-  mariadb:
-    image: mariadb:latest
-    restart: unless-stopped
-    environment:
-      MYSQL_ROOT_PASSWORD: omeka
-      MYSQL_DATABASE: omeka
-      MYSQL_USER: omeka
-      MYSQL_PASSWORD: omeka
-    volumes:
-      - mariadb_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-homariadb", "-uomeka", "-pomeka"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-
 volumes:
-  mariadb_data:
   omekas_data:

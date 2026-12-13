@@ -79,7 +79,7 @@ make up
 
 - Log in as admin (`admin@example.com` / `password`, from the blueprint's `install.admin`).
 
-The stack uses MariaDB. `blueprint.json` is the same file as the Omeka S Playground: on the first start it installs Omeka S from its `install` block (title, locale, timezone, administrator), and on every start it applies the rest. To start again from scratch, run `make clean`.
+The stack stores the data in a SQLite file in the `omekas_data` volume, so there is no database service (SQLite support is experimental and for development only). `blueprint.json` is the same file as the Omeka S Playground: on the first start it installs Omeka S from its `install` block (title, locale, timezone, administrator), and on every start it applies the rest. To start again from scratch, run `make clean`.
 
 ### 🧪 Verifying site isolation (local Docker)
 
