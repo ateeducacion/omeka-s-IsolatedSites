@@ -137,6 +137,7 @@
       "theme": "default",
       "summary": "Team A site. With isolation on, only its granted users and admins see it.",
       "isPublic": true,
+      "assignNewItems": false,
       "setAsDefault": true,
       "permissions": [
         { "user": "siteresearcher.a@example.com", "role": "viewer" },
@@ -150,6 +151,7 @@
       "theme": "default",
       "summary": "Team B site, managed by Site Editor B.",
       "isPublic": true,
+      "assignNewItems": false,
       "permissions": [
         { "user": "siteeditor.b@example.com", "role": "editor" }
       ]
