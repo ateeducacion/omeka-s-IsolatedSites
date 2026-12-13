@@ -44,7 +44,8 @@
       "role": "site_editor",
       "settings": {
         "limit_to_granted_sites": true,
-        "limit_to_own_assets": true
+        "limit_to_own_assets": true,
+        "default_item_sites": ["1"]
       }
     },
     {
@@ -54,7 +55,8 @@
       "role": "site_manager",
       "settings": {
         "limit_to_granted_sites": true,
-        "limit_to_own_assets": true
+        "limit_to_own_assets": true,
+        "default_item_sites": ["1"]
       }
     },
     {
@@ -64,7 +66,8 @@
       "role": "site_editor",
       "settings": {
         "limit_to_granted_sites": true,
-        "limit_to_own_assets": true
+        "limit_to_own_assets": true,
+        "default_item_sites": ["2"]
       }
     }
   ],
