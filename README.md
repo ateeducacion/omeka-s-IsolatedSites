@@ -300,16 +300,17 @@ administrators.
 > permissions alone.
 
 > **Closed item sets (Omeka S 4.3+).** Since Omeka S 4.3, only global
-> administrators can add an item to any item set; every other user, core
-> `editor` included, can only add items to item sets that are **open** or that
-> they **own** (the `can-assign-items` privilege). The site roles inherit this
-> rule and the module does not relax it, so a `site_editor` or `site_manager`
-> cannot put items in a closed item set created by another user, even on a site
-> they manage. The admin item form only lists the item sets you can use, but a
-> request through the API or a script that names another one succeeds **without
-> an error** and leaves that item set out. To let a site role use such an item
-> set, open it (lock button **Open item set** on its edit page) or have its owner add
-> the items. On Omeka S 4.2 and earlier these assignments were accepted.
+> administrators and supervisors (`site_admin`) can add an item to any item set;
+> every other user, core `editor` included, can only add items to item sets that
+> are **open** or that they **own** (the `can-assign-items` privilege). The site
+> roles inherit this rule and the module does not relax it, so a `site_editor` or
+> `site_manager` cannot put items in a closed item set created by another user,
+> even on a site they manage. The admin item form only lists the item sets you
+> can use, but a request through the API or a script that names another one
+> succeeds **without an error** and leaves that item set out. To let a site role
+> use such an item set, open it (lock button **Open item set** on its edit page)
+> or have its owner, a global administrator or a supervisor add the items. On
+> Omeka S 4.2 and earlier these assignments were accepted.
 
 ### Configuration Checklist
 > The admin UI surfaces a warning whenever a content-managing site role
